@@ -1,33 +1,32 @@
-# React + Vite + TypeScript + Go API
+# React + TypeScript + Vite
 
-Небольшой frontend-шаблон для подключения к Go API с регистрацией, логином и проверкой сессионных эндпоинтов.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Стек
+Currently, two official plugins are available:
 
-- React
-- Vite
-- TypeScript
-- Fetch API
-- Vite proxy для разработки
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Возможности
+## React Compiler
 
-- Подключение к Go API через `/api`
-- Регистрация пользователя
-- Логин пользователя
-- Проверка сессии через `/session-demo`
-- Получение защищённых данных через `/protected-data`
-- Отправка запросов с `credentials: "include"` для работы с cookie
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Требования
+## Expanding the Oxlint configuration
 
-- Node.js
-- npm
-- Запущенный Go API на `http://localhost:8080`
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-## Запуск проекта
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
 
-Установить зависимости:
-
-```bash
-npm install
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
