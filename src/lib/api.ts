@@ -21,6 +21,12 @@ export async function apiRequest<T>(
     Accept: 'application/json',
   }
 
+  // Добавляем JWT токен из localStorage, если он существует
+  const token = localStorage.getItem('token')
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`
+  }
+
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json'
   }
